@@ -19,7 +19,7 @@ const en = {
     downloadCV: 'Download CV',
     connectText: 'Connect:',
     linkToCV:
-      'https://drive.google.com/file/d/1772THsT12qkUK5rysIVSiaYnxNEMATOt/view?usp=sharing'
+      'https://drive.google.com/file/d/1I9P7aBJK-dt-vVVsr0yzzsGWAoaseYC7/view?usp=sharing'
   },
   about: {
     aboutTitle: 'About Me',

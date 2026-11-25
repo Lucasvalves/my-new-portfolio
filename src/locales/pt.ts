@@ -17,7 +17,7 @@ const pt = {
     downloadCV: 'Download CV',
     connectText: 'Conecte-se:',
     linkToCV:
-      'https://drive.google.com/file/d/1c4wa4UYKlneB2jdYw3ncEl5-diP0IW2J/view?usp=sharing'
+      'https://drive.google.com/file/d/1f7xs-k0jZ9c5DZDXoZ4pmv2-Z4JSLwmw/view?usp=drive_link'
   },
   about: {
     aboutTitle: 'Sobre Mim',
