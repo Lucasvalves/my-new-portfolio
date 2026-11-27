@@ -53,14 +53,27 @@ const pt = {
     experienceTitle: 'Experiência',
     listExperience: [
       {
+        position: 'Software Engineer',
+        company: 'CDA Gaming',
+        period: '2025 - 2026',
+        descriptions: [
+          'Melhorei a experiência do usuário e a responsividade de campanhas promocionais com React e Next.js, aumentando o engajamento em 17% e a taxa de conversão em 34%.',
+          'Desenvolvi rotinas automatizadas de monitoramento e validação com Docker, aumentando a confiabilidade da aplicação e reduzindo falhas operacionais.',
+          'Desenvolvi integrações via APIs entre sistemas internos e plataformas terceirizadas e automatizei a consolidação de dados financeiros, melhorando processos e a precisão das informações.',
+          'Desenvolvi e mantive APIs escaláveis e aplicações frontend para uma plataforma de alto tráfego utilizando Node.js, Next.js e TypeScript.'
+        ],
+
+        type: 'full-time'
+      },
+      {
         position: 'Desenvolvedor Full Stack',
         company: 'Athan Tecnologia',
         period: '2023 - 2025',
         descriptions: [
-          'Otimizei processos internos e automatizei fluxos, reduzindo em mais de 40% o tempo de operação.',
-          'Implementei integrações complexas com Twilio, AWS SES e sistemas internos, acelerando a detecção e resposta a falhas.',
-          'Desenvolvi soluções escaláveis, APIs serverless e melhorias em plataformas de atendimento multicanal.',
-          'Atuei na evolução de CRMs, aprimorando UX, criando novas features e produzindo documentações técnicas estratégicas.'
+          'Automatizei fluxos internos e integrações entre processos, reduzindo em mais de 30% o tempo de execução operacional.',
+          'Desenvolvi alertas automatizados para falhas de sinal de uma grande emissora nacional, integrando WhatsApp, Twilio, Node.js, AWS SES e sistemas internos, agilizando a detecção e resposta a incidentes.',
+          'Liderei a implementação de soluções Twilio no backend e frontend para novos clientes, desenvolvendo arquiteturas escaláveis, automações de fluxos, APIs serverless e integrações avançadas com Twilio Flex.',
+          'Desenvolvi e mantive o frontend do Eucalipto CRM, implementando novas funcionalidades, melhorias de UX e correções para atender às necessidades do negócio.'
         ],
         type: 'Full-time'
       },
@@ -69,7 +82,7 @@ const pt = {
         company: 'Freelancer',
         period: '2024 - 2025',
         descriptions: [
-          'Desenvolvimento completo do projeto Better Health: uma aplicação full-stack que otimiza o gerenciamento de clínicas de saúde. Arquitetura do backend com Node.js e Express, e do frontend com Next.js, resultando em um sistema eficiente para agendamento de consultas.'
+          'Desenvolvi o Better Health, uma aplicação Full Stack para gerenciamento de clínicas, utilizando Node.js, Express e Next.js. Implementei funcionalidades de agendamento de consultas, testes automatizados com Jest (mais de 80% de cobertura na lógica principal de negócio) e um assistente conversacional com IA, utilizando LangGraph, LangChain e LLMs para interpretar solicitações em linguagem natural e automatizar o agendamento e cancelamento de consultas por meio de integração com a API.'
         ],
         type: 'Freelancer'
       },

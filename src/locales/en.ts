@@ -54,14 +54,27 @@ const en = {
     experienceTitle: 'Experience',
     listExperience: [
       {
+        position: 'Software Engineer',
+        company: 'CDA Gaming',
+        period: '2025 - 2026',
+        descriptions: [
+          'Improved UX and responsiveness across promotional campaigns using React and Next.js, increasing engagement by 17% and conversion rates by 34%.',
+          'Built automated monitoring and validation routines with Docker, improving application reliability and reducing operational failures.',
+          'Developed API integrations between internal and third-party systems and automated financial data consolidation, improving workflows and data accuracy.',
+          'Developed and maintained scalable APIs and frontend applications for a high-traffic platform using Node.js, Next.js and TypeScript.'
+        ],
+
+        type: 'full-time'
+      },
+      {
         position: 'Full Stack Developer',
         company: 'Athan Tecnologia',
         period: '2023 - 2025',
         descriptions: [
-          'Optimized internal processes and automated workflows, reducing operation time by more than 40%.',
-          'Implemented complex integrations with Twilio, AWS SES and internal systems, accelerating fault detection and response.',
-          'Developed scalable solutions, serverless APIs and improvements in multichannel service platforms.',
-          'Worked on CRM evolution, improving UX, creating new features and producing strategic technical documentation.'
+          'Automated internal workflows and business integrations, reducing operational execution time by over 30%.',
+          'Built automated signal failure alerts for a major national TV company using WhatsApp, Twilio, Node.js, AWS SES, and internal systems, improving detection and response times.',
+          'Led the backend and frontend implementation of Twilio solutions for new clients, delivering scalable architectures, workflow automation, serverless APIs, and advanced Twilio Flex integrations.',
+          'Developed and maintained the Eucalipto CRM frontend, delivering new features, UX improvements, and bug fixes to support evolving business needs.'
         ],
 
         type: 'full-time'
@@ -71,7 +84,7 @@ const en = {
         company: 'Freelancer',
         period: '2024 - 2025',
         descriptions: [
-          'Complete development of the Better Health project: a full-stack application that optimizes health clinic management. Backend architecture with Node.js and Express, and frontend with Next.js, resulting in an efficient system for appointment scheduling.'
+          'Developed Better Health, a full-stack clinic management application using Node.js, Express, and Next.js. Implemented appointment scheduling, automated testing with Jest (achieving over 80% test coverage of core business logic), and an AI-powered conversational assistant using LangGraph, LangChain, and LLMs to interpret natural language requests and automate appointment booking and cancellation through API integrations.'
         ],
         type: 'freelance'
       },
