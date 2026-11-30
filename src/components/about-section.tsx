@@ -42,8 +42,8 @@ export function AboutSection({ language }: AboutSectionProps) {
 
   const animateCounters = () => {
     const duration = 2000
-    const targetYears = 2
-    const targetProjects = 12
+    const targetYears = 3.3
+    const targetProjects = 85
     const steps = 60
     const yearStep = targetYears / steps
     const projectStep = targetProjects / steps
@@ -52,7 +52,10 @@ export function AboutSection({ language }: AboutSectionProps) {
     const timer = setInterval(() => {
       currentStep++
       setCounters({
-        years: Math.min(Math.floor(yearStep * currentStep), targetYears),
+        years: Math.min(
+          Math.round(yearStep * currentStep * 10) / 10,
+          targetYears
+        ),
         projects: Math.min(
           Math.floor(projectStep * currentStep),
           targetProjects
@@ -144,7 +147,10 @@ export function AboutSection({ language }: AboutSectionProps) {
             <div className="mt-20 grid grid-cols-2 gap-8">
               <div className="group hover-lift text-center">
                 <div className="animate-pulse-glow text-brand mb-2 text-4xl font-bold lg:text-5xl">
-                  {counters.years}+
+                  {counters.years
+                    .toFixed(1)
+                    .replace('.', language === 'pt' ? ',' : '.')}
+                  +
                 </div>
                 <div className="text-sm text-gray-400 transition-colors duration-300 group-hover:text-gray-300">
                   {translation.about.yearsExperienceLabel}
@@ -155,7 +161,7 @@ export function AboutSection({ language }: AboutSectionProps) {
                   className="animate-pulse-glow text-brand mb-2 text-4xl font-bold lg:text-5xl"
                   style={{ animationDelay: '0.5s' }}
                 >
-                  {counters.projects}+
+                  {counters.projects}
                 </div>
                 <div className="text-sm text-gray-400 transition-colors duration-300 group-hover:text-gray-300">
                   {translation.about.projectsDeliveredLabel}

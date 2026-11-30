@@ -10,9 +10,9 @@ const poppins = Poppins({
 })
 
 export const metadata: Metadata = {
-  title: 'Lucas Veloso | Developer',
+  title: 'Lucas Veloso | Full-Stack Software Engineer',
   description:
-    'Portfolio of Lucas Veloso, Frontend Developer specializing in React, Next.js, Node.js and modern web technologies'
+    'Portfolio of Lucas Veloso, Full-Stack Software Engineer building scalable web systems, APIs and integrations with React, Next.js, Node.js, TypeScript and AI'
 }
 
 export default function RootLayout({

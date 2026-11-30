@@ -57,6 +57,49 @@ export function ProjectsSection({ language }: ProjectsSectionProps) {
           <span className="text-white">{transiton.projects.projectsTitle}</span>
         </h2>
 
+        <h3
+          className={`mb-8 text-2xl font-semibold text-white ${isVisible ? 'animate-slide-up' : 'opacity-0'}`}
+        >
+          {transiton.projects.caseStudiesTitle}
+        </h3>
+
+        <div className="mb-20 grid gap-8 lg:grid-cols-3">
+          {transiton.projects.caseStudies.map((study, index) => (
+            <div
+              key={study.title}
+              className={`${isVisible ? 'animate-slide-up' : 'opacity-0'}`}
+              style={{ animationDelay: `${index * 0.2}s` }}
+            >
+              <div className="glass-effect hover-lift group h-full rounded-lg border-0 p-8">
+                <div className="mb-6 space-y-1">
+                  <h4 className="text-xl font-semibold text-white transition-colors duration-300 group-hover:text-[#0D52FF]">
+                    {study.title}
+                  </h4>
+                  <p className="text-sm font-medium text-[#0D52FF]">
+                    {study.company}
+                  </p>
+                </div>
+                <dl className="space-y-4 text-sm leading-relaxed text-gray-300">
+                  {[
+                    [transiton.projects.problemLabel, study.problem],
+                    [transiton.projects.actionLabel, study.action],
+                    [transiton.projects.resultLabel, study.result]
+                  ].map(([label, text]) => (
+                    <div key={label}>
+                      <dt className="mb-1 text-xs font-medium tracking-wider text-gray-500 uppercase">
+                        {label}
+                      </dt>
+                      <dd className="transition-colors duration-300 group-hover:text-gray-200">
+                        {text}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          ))}
+        </div>
+
         <div className="mb-16 grid gap-8 lg:grid-cols-2">
           {transiton.projects.listProjetcs.map((project, index) => (
             <div

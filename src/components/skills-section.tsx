@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import { Code, Wrench, BookOpen } from 'lucide-react'
+import { Code, Wrench, BookOpen, Sparkles } from 'lucide-react'
 import type { Language } from '@/locales'
 import { getTranslation } from '@/locales'
 
@@ -32,49 +32,75 @@ export function SkillsSection({ language }: SkillsSectionProps) {
   }, [])
 
   const developmentSkills = [
-    'React 19+',
-    'Next.js 15+',
+    'React',
+    'Next.js',
     'TypeScript',
     'JavaScript ES6+',
-    'HTML5',
-    'CSS 3',
-    'TailwindCSS',
     'Node.js',
-    'Python'
+    'Express',
+    'NestJS',
+    'Python',
+    'SQL',
+    'REST APIs',
+    'GraphQL',
+    'Serverless',
+    'HTML5',
+    'CSS3',
+    'SCSS',
+    'TailwindCSS',
+    'Shadcn',
+    'TanStack Query'
   ]
 
   const technologiesTools = [
-    'Jest & Cypress',
-    'Zod',
-    'TanStack Query',
+    'PostgreSQL',
+    'NoSQL',
+    'Prisma',
+    'Docker',
+    'AWS (S3, SES, CodeBuild)',
+    'Twilio / Twilio Flex',
     'CI/CD',
     'Git',
-    'Twilio',
-    'Figma'
+    'Zod',
+    'Jest',
+    'Vitest'
   ]
 
-  const methodologies = [
-    'Scrum',
-    'Clean Code',
-    'MVVM',
-    'Performance Optimization'
+  const aiSkills = [
+    'LLMs',
+    'RAG',
+    'MCP',
+    'LLM API Integration',
+    'Prompt Engineering',
+    'LangGraph',
+    'LangChain',
+    'Cursor',
+    'Claude',
+    'ChatGPT'
   ]
+
+  const methodologies = ['Clean Architecture', 'MVVM', 'Agile Development']
 
   const skillCategories = [
     {
       title: translation.skills.developmentTitle,
       icon: Code,
-      skills: developmentSkills,
+      skills: developmentSkills
     },
     {
       title: translation.skills.technologiesTitle,
       icon: Wrench,
-      skills: technologiesTools,
+      skills: technologiesTools
+    },
+    {
+      title: translation.skills.aiTitle,
+      icon: Sparkles,
+      skills: aiSkills
     },
     {
       title: translation.skills.methodologiesTitle,
       icon: BookOpen,
-      skills: methodologies,
+      skills: methodologies
     }
   ]
   const educations = [
@@ -116,7 +142,7 @@ export function SkillsSection({ language }: SkillsSectionProps) {
           <span className="text-white">{translation.skills.skillsTitle}</span>
         </h2>
 
-        <div className="mb-20 grid gap-12 lg:grid-cols-3">
+        <div className="mb-20 grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           {skillCategories.map((category, categoryIndex) => (
             <div
               key={categoryIndex}
@@ -125,14 +151,14 @@ export function SkillsSection({ language }: SkillsSectionProps) {
             >
               <div className="mb-6 flex items-center space-x-1.5 text-white">
                 <category.icon className="h-5 w-5" />
-                <h3 className="ttext-xl font-semibold">{category.title}</h3>
+                <h3 className="text-xl font-semibold">{category.title}</h3>
               </div>
 
               <div className="flex flex-wrap gap-3">
                 {category.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="group hover:border-brand hover:bg-[#111111] relative z-10 cursor-default rounded-lg border-1 border-gray-900 px-2 py-1 text-xs font-medium text-gray-300"
+                    className="group hover:border-brand relative z-10 cursor-default rounded-lg border-1 border-gray-900 px-2 py-1 text-xs font-medium text-gray-300 hover:bg-[#111111]"
                   >
                     <span className="relative z-10 transition-colors duration-300">
                       {skill}
@@ -174,6 +200,42 @@ export function SkillsSection({ language }: SkillsSectionProps) {
                   </div>
                   <div className="mt-2 rounded-full px-3 py-1 text-sm font-medium text-gray-300 lg:mt-0">
                     {education.period}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-20 mb-16 flex items-center space-x-3">
+            <h2 className="text-3xl font-bold text-white lg:text-4xl">
+              <span className="text-white">
+                {translation.certifications.certificationsTitle}
+              </span>
+            </h2>
+          </div>
+
+          <div className="space-y-8">
+            {translation.certifications.list.map((cert, index) => (
+              <div
+                key={index}
+                className="hover-lift group rounded-lg bg-[#21212124] p-6 text-gray-300"
+              >
+                <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between">
+                  <div className="space-y-2">
+                    <h3 className="text-xl font-semibold text-white transition-colors duration-300">
+                      {cert.name}
+                    </h3>
+                    <p className="text-sm text-gray-400 transition-colors duration-300 group-hover:text-gray-300">
+                      {cert.issuer}
+                    </p>
+                    {cert.detail && (
+                      <p className="text-sm text-gray-400 transition-colors duration-300 group-hover:text-gray-300">
+                        {cert.detail}
+                      </p>
+                    )}
+                  </div>
+                  <div className="mt-2 rounded-full px-3 py-1 text-sm font-medium text-gray-300 lg:mt-0">
+                    {cert.period}
                   </div>
                 </div>
               </div>
