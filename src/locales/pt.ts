@@ -10,7 +10,9 @@ const pt: typeof en = {
     status: 'Salvador, BR · disponível para remoto',
     switchToDark: 'Mudar para tema escuro',
     switchToLight: 'Mudar para tema claro',
-    language: 'Idioma'
+    language: 'Idioma',
+    openMenu: 'Abrir menu',
+    closeMenu: 'Fechar menu'
   },
   hero: {
     status: 'Aberto a oportunidades',

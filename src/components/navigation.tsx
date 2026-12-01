@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Moon, Sun } from 'lucide-react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 import type { Language } from '@/locales'
 import { getTranslation } from '@/locales'
 
@@ -16,6 +16,7 @@ export function Navigation({ language, onLanguageChange }: NavigationProps) {
   const t = getTranslation(language)
   const [active, setActive] = useState<string>('profile')
   const [theme, setTheme] = useState<'light' | 'dark'>('light')
+  const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
     setTheme(
@@ -38,6 +39,15 @@ export function Navigation({ language, onLanguageChange }: NavigationProps) {
     })
     return () => observer.disconnect()
   }, [])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [menuOpen])
 
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark'
@@ -121,31 +131,65 @@ export function Navigation({ language, onLanguageChange }: NavigationProps) {
         {controls}
       </nav>
 
-      {/* Mobile: compact top bar */}
+      {/* Mobile: compact top bar with a hamburger menu */}
       <header className="border-rule bg-paper/90 sticky top-0 z-40 border-b backdrop-blur lg:hidden">
         <div className="flex items-center justify-between px-6 py-3">
-          <a href="#profile" className="font-serif text-xl">
+          <a
+            href="#profile"
+            onClick={() => setMenuOpen(false)}
+            className="font-serif text-xl"
+          >
             Lucas Veloso
           </a>
-          {controls}
-        </div>
-        <nav
-          aria-label="Sections"
-          className="flex gap-5 overflow-x-auto px-6 pb-3 font-mono text-xs whitespace-nowrap"
-        >
-          {SECTIONS.map((id, i) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              aria-current={active === id ? 'true' : undefined}
-              className={
-                active === id ? 'text-accent' : 'text-muted hover:text-ink'
-              }
+          <div className="flex items-center gap-5">
+            {controls}
+            <button
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
+              className="text-ink -mr-1 p-1"
             >
-              {String(i + 1).padStart(2, '0')} {t.nav[id]}
-            </a>
-          ))}
-        </nav>
+              {menuOpen ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <Menu className="h-5 w-5" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {menuOpen && (
+          <nav
+            id="mobile-menu"
+            aria-label="Sections"
+            className="border-rule bg-paper absolute inset-x-0 top-full border-b px-6 pt-2 pb-6"
+          >
+            <ul className="divide-rule divide-y">
+              {SECTIONS.map((id, i) => (
+                <li key={id}>
+                  <a
+                    href={`#${id}`}
+                    onClick={() => setMenuOpen(false)}
+                    aria-current={active === id ? 'true' : undefined}
+                    className={`flex items-baseline gap-4 py-4 ${
+                      active === id ? 'text-accent' : 'text-ink'
+                    }`}
+                  >
+                    <span className="font-mono text-xs">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="font-serif text-2xl">{t.nav[id]}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="text-muted mt-4 font-mono text-[11px]">
+              {t.nav.status}
+            </p>
+          </nav>
+        )}
       </header>
     </>
   )

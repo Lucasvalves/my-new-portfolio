@@ -156,9 +156,9 @@ export function HeroSection({ language }: HeroSectionProps) {
         </div>
 
         <Reveal className="border-rule mt-20 grid gap-10 border-t pt-12 md:grid-cols-[14rem_1fr]">
-          <figure>
+          <figure className="flex flex-col items-center md:items-start">
             <TiltPhoto src="/new-profile.jpeg" alt={t.profile.photoAlt} />
-            <figcaption className="text-muted mt-3 font-mono text-[11px]">
+            <figcaption className="text-muted mt-3 text-center font-mono text-[11px] md:text-left">
               {t.profile.photoCaption}
             </figcaption>
           </figure>

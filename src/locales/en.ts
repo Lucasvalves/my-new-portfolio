@@ -8,7 +8,9 @@ const en = {
     status: 'Salvador, BR · remote-ready',
     switchToDark: 'Switch to dark theme',
     switchToLight: 'Switch to light theme',
-    language: 'Language'
+    language: 'Language',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu'
   },
   hero: {
     status: 'Open to opportunities',

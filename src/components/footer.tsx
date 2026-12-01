@@ -13,7 +13,7 @@ export function Footer({ language }: FooterProps) {
   return (
     <footer className="border-rule border-t px-6 py-8 sm:px-10 lg:px-16">
       <div className="text-muted mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4 font-mono text-[11px]">
-        <span>© {new Date().getFullYear()} Lucas Veloso · Salvador, BR</span>
+        <span>© {new Date().getFullYear()} Lucas Veloso</span>
         <a href="#profile" className="link-draw py-1">
           {t.footer.top} ↑
         </a>
