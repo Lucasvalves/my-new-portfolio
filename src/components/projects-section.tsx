@@ -1,205 +1,250 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
-import { Button } from '@/components/ui/button'
-import { ExternalLink, Github, MoveRight } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import type { Language } from '@/locales'
 import { getTranslation } from '@/locales'
-import Link from 'next/link'
+import { MonoLabel, Section } from './section'
+import { Reveal } from './reveal'
 
 interface ProjectsSectionProps {
   language: Language
 }
 
-export function ProjectsSection({ language }: ProjectsSectionProps) {
-  const transiton = getTranslation(language)
-  const [isVisible, setIsVisible] = useState(false)
-  const sectionRef = useRef<HTMLElement>(null)
+type RaceCopy = ReturnType<typeof getTranslation>['cases']['race']
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.2 }
-    )
+function RaceDiagram({ copy }: { copy: RaceCopy }) {
+  const [state, setState] = useState<'before' | 'after'>('before')
+  const before = state === 'before'
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
+  // Dot positions (% of the track): both calls land together before the fix,
+  // and are spaced apart by the timer after it.
+  const aLeft = before ? 52 : 28
+  const bLeft = before ? 52 : 68
 
   return (
-    <section
-      ref={sectionRef}
-      id="projects"
-      className="section-dark relative overflow-hidden px-6 py-20 text-white"
-    >
-      <div className="absolute inset-0 overflow-hidden">
-        <div
-          className="animate-float absolute top-20 left-20 h-80 w-80 rounded-full bg-[#0D52FF]/5 blur-3xl"
-          style={{ animationDelay: '2.5s' }}
-        ></div>
-        <div
-          className="animate-float absolute right-40 bottom-40 h-60 w-60 rounded-full bg-[#0D52FF]/5 blur-3xl"
-          style={{ animationDelay: '5s' }}
-        ></div>
+    <div className="mt-8">
+      <div
+        role="group"
+        aria-label={copy.toggleLabel}
+        className="flex gap-4 font-mono text-xs"
+      >
+        {(['before', 'after'] as const).map((key) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={state === key}
+            onClick={() => setState(key)}
+            className={`border-b pb-1 transition-colors ${
+              state === key
+                ? 'border-accent text-accent'
+                : 'text-muted hover:text-ink border-transparent'
+            }`}
+          >
+            {copy[key]}
+          </button>
+        ))}
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl">
-        <h2
-          className={`mb-16 text-3xl font-bold text-white lg:text-4xl ${isVisible ? 'animate-slide-up' : 'opacity-0'}`}
-        >
-          <span className="text-white">{transiton.projects.projectsTitle}</span>
-        </h2>
-
-        <h3
-          className={`mb-8 text-2xl font-semibold text-white ${isVisible ? 'animate-slide-up' : 'opacity-0'}`}
-        >
-          {transiton.projects.caseStudiesTitle}
-        </h3>
-
-        <div className="mb-20 grid gap-8 lg:grid-cols-3">
-          {transiton.projects.caseStudies.map((study, index) => (
-            <div
-              key={study.title}
-              className={`${isVisible ? 'animate-slide-up' : 'opacity-0'}`}
-              style={{ animationDelay: `${index * 0.2}s` }}
+      <div
+        aria-hidden="true"
+        className="border-rule bg-surface relative mt-4 h-28 border"
+      >
+        {[
+          { label: 'fn A', top: '30%' },
+          { label: 'fn B', top: '70%' }
+        ].map((lane) => (
+          <div key={lane.label}>
+            <span
+              className="text-muted absolute left-3 -translate-y-1/2 font-mono text-[11px]"
+              style={{ top: lane.top }}
             >
-              <div className="glass-effect hover-lift group h-full rounded-lg border-0 p-8">
-                <div className="mb-6 space-y-1">
-                  <h4 className="text-xl font-semibold text-white transition-colors duration-300 group-hover:text-[#0D52FF]">
-                    {study.title}
-                  </h4>
-                  <p className="text-sm font-medium text-[#0D52FF]">
-                    {study.company}
-                  </p>
-                </div>
-                <dl className="space-y-4 text-sm leading-relaxed text-gray-300">
-                  {[
-                    [transiton.projects.problemLabel, study.problem],
-                    [transiton.projects.actionLabel, study.action],
-                    [transiton.projects.resultLabel, study.result]
-                  ].map(([label, text]) => (
-                    <div key={label}>
-                      <dt className="mb-1 text-xs font-medium tracking-wider text-gray-500 uppercase">
-                        {label}
-                      </dt>
-                      <dd className="transition-colors duration-300 group-hover:text-gray-200">
-                        {text}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mb-16 grid gap-8 lg:grid-cols-2">
-          {transiton.projects.listProjetcs.map((project, index) => (
+              {lane.label}
+            </span>
             <div
-              key={index}
-              className={`${isVisible ? 'animate-slide-up' : 'opacity-0'}`}
-              style={{ animationDelay: `${index * 0.2}s` }}
-            >
-              <div className="glass-effect hover-lift group h-full rounded-lg border-0 p-8">
-                <div className="flex h-full flex-col">
-                  <div className="mb-6 flex items-start justify-between">
-                    <h3 className="text-2xl font-semibold text-white transition-colors duration-300 group-hover:text-[#0D52FF]">
-                      {project.title}
-                    </h3>
-                    <div
-                      className={`rounded-sm px-3 py-1 text-xs font-medium ${
-                        project.status === 'In development' ||
-                        project.status === 'Em desenvolvimento'
-                          ? 'bg-yellow-500/20 text-yellow-400'
-                          : 'bg-green-500/20 text-green-400'
-                      }`}
-                    >
-                      {project.status}
-                    </div>
-                  </div>
+              className="bg-rule absolute right-[10%] left-[18%] h-px"
+              style={{ top: lane.top }}
+            />
+          </div>
+        ))}
 
-                  <p className="mb-6 flex-grow leading-relaxed text-gray-300 transition-colors duration-300 group-hover:text-gray-200">
-                    {project.description}
-                  </p>
+        <div className="bg-ink absolute top-3 right-[10%] bottom-3 w-px" />
+        <span className="bg-surface text-muted absolute top-1 right-[10%] translate-x-1/2 px-1 font-mono text-[10px]">
+          API
+        </span>
 
-                  <div className="mb-6 space-y-3">
-                    <div className="flex items-center space-x-2 text-sm font-medium text-gray-400">
-                      <span>{transiton.projects.techLabel}</span>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {project.technologies.map((tech, techIndex) => (
-                        <span
-                          key={tech}
-                          className="hover-lift group hover:border-brand relative z-10 cursor-default rounded border-1 border-gray-900 px-3 py-1 text-xs font-medium text-gray-300 hover:bg-[#111111]"
-                          style={{
-                            animationDelay: `${index * 0.2 + techIndex * 0.1}s`
-                          }}
-                        >
-                          <span className="relative z-10">{tech}</span>
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center space-x-3 border-t border-gray-700/50 pt-4">
-                    {project.linkGithub && (
-                      <Link
-                        href={project.linkGithub}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <Button
-                          size="sm"
-                          className="bg-transparent text-gray-400 transition-all duration-300 hover:bg-[#000000] hover:text-[#0D52FF]"
-                        >
-                          <Github className="h-4 w-4" />
-                        </Button>
-                      </Link>
-                    )}
-                    {project.linkProject && (
-                      <Link
-                        href={project.linkProject}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <Button
-                          size="sm"
-                          className="bg-transparent text-gray-400 transition-all duration-300 hover:bg-[#000000] hover:text-[#0D52FF]"
-                        >
-                          <ExternalLink className="h-4 w-4" />
-                        </Button>
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <span
+          className="bg-accent absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full transition-[left] duration-500 ease-out"
+          style={{ left: `${aLeft}%`, top: '30%' }}
+        />
+        <span
+          className="bg-accent absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full transition-[left] duration-500 ease-out"
+          style={{ left: `${bLeft}%`, top: '70%' }}
+        />
 
         <div
-          className={`flex justify-center ${isVisible ? 'animate-slide-up' : 'opacity-0'}`}
-          style={{ animationDelay: '1s' }}
+          className={`border-ink absolute top-[30%] bottom-[30%] border-l border-dashed transition-opacity duration-300 ${
+            before ? 'opacity-100' : 'opacity-0'
+          }`}
+          style={{ left: '52%' }}
+        />
+        <span
+          className={`bg-surface text-ink absolute -translate-x-1/2 px-1 font-mono text-[10px] transition-opacity duration-300 ${
+            before ? 'opacity-100' : 'opacity-0'
+          }`}
+          style={{ left: '52%', top: '46%' }}
         >
-          <Link
+          {copy.collision}
+        </span>
+        <span
+          className={`bg-surface text-accent absolute -translate-x-1/2 -translate-y-1/2 px-1 font-mono text-[10px] transition-opacity duration-300 ${
+            before ? 'opacity-0' : 'opacity-100'
+          }`}
+          style={{ left: '48%', top: '50%' }}
+        >
+          {copy.wait}
+        </span>
+      </div>
+
+      <p className="text-muted mt-3 text-sm leading-relaxed" aria-live="polite">
+        {before ? copy.beforeCaption : copy.afterCaption}
+      </p>
+    </div>
+  )
+}
+
+export function ProjectsSection({ language }: ProjectsSectionProps) {
+  const t = getTranslation(language)
+  const { cases } = t
+
+  return (
+    <Section id="cases" index="02" title={cases.title}>
+      <p className="text-muted -mt-6 mb-14 max-w-xl">{cases.intro}</p>
+
+      <div className="space-y-20">
+        {cases.items.map((item, index) => (
+          <Reveal key={item.title}>
+            <article>
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <MonoLabel className="text-accent">
+                  {cases.caseLabel} {String(index + 1).padStart(2, '0')}
+                </MonoLabel>
+                <MonoLabel>{item.company}</MonoLabel>
+              </div>
+              <h3 className="mt-3 max-w-2xl font-serif text-3xl leading-tight tracking-tight lg:text-4xl">
+                {item.title}
+              </h3>
+              <dl className="border-rule mt-8 grid gap-8 border-t pt-8 md:grid-cols-3">
+                {[
+                  [cases.problemLabel, item.problem],
+                  [cases.actionLabel, item.action],
+                  [cases.resultLabel, item.result]
+                ].map(([label, text]) => (
+                  <div key={label}>
+                    <dt>
+                      <MonoLabel>{label}</MonoLabel>
+                    </dt>
+                    <dd className="mt-2 text-[15px] leading-relaxed">{text}</dd>
+                  </div>
+                ))}
+              </dl>
+              {index === 1 && <RaceDiagram copy={cases.race} />}
+            </article>
+          </Reveal>
+        ))}
+      </div>
+
+      <div className="mt-28">
+        <h3 className="font-serif text-3xl tracking-tight">
+          {cases.personalTitle}
+        </h3>
+
+        <Reveal className="border-rule mt-10 border-t pt-8">
+          <article
+            id={cases.flagship.id}
+            className="scroll-mt-24 lg:scroll-mt-12"
+          >
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <h4 className="font-serif text-3xl tracking-tight">
+                {cases.flagship.name}
+              </h4>
+              <MonoLabel className="text-accent">
+                {cases.flagship.status}
+              </MonoLabel>
+            </div>
+            <p className="text-muted mt-4 max-w-2xl text-[15px] leading-relaxed">
+              {cases.flagship.description}
+            </p>
+            <p className="text-muted mt-6 max-w-2xl font-mono text-xs leading-loose">
+              {cases.flagship.technologies.join(' · ')}
+            </p>
+            <div className="mt-6 flex gap-6 text-sm">
+              <a
+                href={cases.flagship.linkGithub}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-draw inline-flex items-center gap-1 py-1"
+              >
+                {cases.codeLabel}
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href={cases.flagship.linkProject}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-draw inline-flex items-center gap-1 py-1"
+              >
+                {cases.liveLabel}
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </article>
+        </Reveal>
+
+        <Reveal className="mt-12">
+          <MonoLabel>{cases.othersTitle}</MonoLabel>
+          <ul className="border-rule mt-4 border-b">
+            {cases.others.map((project) => (
+              <li
+                key={project.name}
+                className="border-rule grid gap-x-8 gap-y-2 border-t py-5 md:grid-cols-[10rem_1fr_auto]"
+              >
+                <span className="font-serif text-xl">{project.name}</span>
+                <span className="text-muted text-sm leading-relaxed">
+                  {project.description}
+                </span>
+                <span className="flex gap-5 text-sm">
+                  <a
+                    href={project.linkGithub}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-draw py-1"
+                  >
+                    {cases.codeLabel}
+                  </a>
+                  <a
+                    href={project.linkProject}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-draw py-1"
+                  >
+                    {cases.liveLabel}
+                  </a>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <a
             href="https://github.com/Lucasvalves?tab=repositories"
             target="_blank"
             rel="noopener noreferrer"
+            className="link-draw mt-6 inline-flex items-center gap-1 py-1 text-sm"
           >
-            <Button className="hover-lift animate-pulse-glow rounded-none border-1 border-gray-400 bg-transparent text-white transition-all duration-300 hover:border-[#0D52FF] hover:bg-[#0D52FF]">
-              {transiton.projects.viewMoreProjects}
-              <MoveRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Button>
-          </Link>
-        </div>
+            {cases.allProjects}
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+        </Reveal>
       </div>
-    </section>
+    </Section>
   )
 }
